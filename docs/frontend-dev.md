@@ -202,7 +202,7 @@ API 统一在 `src/services/api.ts` 中维护：
 
 ### 10.2 Chat 接口返回 500
 
-- 常见原因：`OPENAI_API_KEY` / `OPENAI_BASE_URL` 配置错误
+- 常见原因：`LLM_PROVIDER` / `LLM_MODEL` / `LLM_API_KEY`（或厂商专属 Key）/ `LLM_BASE_URL` 配置错误
 - 处理：检查后端 `.env` 并重启后端服务
 
 ### 10.3 跨域或请求失败

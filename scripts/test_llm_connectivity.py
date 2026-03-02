@@ -9,7 +9,7 @@ from typing import Any
 from openai import APIConnectionError, APIStatusError, OpenAI
 
 # Reuse backend configuration loading logic so this script uses the same
-# OPENAI_BASE_URL / OPENAI_API_KEY as the application.
+# LLM_* / OPENAI_* settings as the application.
 ROOT_DIR = Path(__file__).resolve().parents[1]
 BACKEND_DIR = ROOT_DIR / "backend"
 if str(BACKEND_DIR) not in sys.path:
@@ -37,7 +37,7 @@ def print_api_error(error: Exception) -> None:
         if body is not None:
             print(f"Response body: {body}")
     elif isinstance(error, APIConnectionError):
-        print("Connection failed. Check OPENAI_BASE_URL and network reachability.")
+        print("Connection failed. Check LLM_BASE_URL/OPENAI_BASE_URL and network reachability.")
 
 
 def parse_args() -> argparse.Namespace:
@@ -46,8 +46,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--model",
-        default="gpt-4o-mini",
-        help="Model name used for chat completion test.",
+        default=None,
+        help="Model used for chat completion test. Defaults to LLM_MODEL/OPENAI_MODEL.",
     )
     parser.add_argument(
         "--prompt",
@@ -76,25 +76,28 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
 
-    base_url = settings.OPENAI_BASE_URL or "https://api.openai.com/v1"
-    api_key = settings.OPENAI_API_KEY
+    provider = settings.get_llm_provider()
+    base_url = settings.get_llm_base_url()
+    api_key = settings.get_llm_api_key()
+    model_name = args.model or settings.get_llm_model()
 
     print("=== LLM Config ===")
+    print(f"provider: {provider}")
     print(f"base_url: {base_url}")
     print(f"api_key : {mask_secret(api_key)}")
-    print(f"model   : {args.model}")
+    print(f"model   : {model_name}")
     print()
 
     if not api_key:
-        print("FAIL: OPENAI_API_KEY is empty.")
+        print("FAIL: no API key found. Set LLM_API_KEY or provider-specific key (or OPENAI_API_KEY).")
         return 2
 
     client_kwargs: dict[str, Any] = {
         "api_key": api_key,
         "timeout": args.timeout,
     }
-    if settings.OPENAI_BASE_URL:
-        client_kwargs["base_url"] = settings.OPENAI_BASE_URL
+    if base_url:
+        client_kwargs["base_url"] = base_url
     client = OpenAI(**client_kwargs)
 
     models_ok = False
@@ -119,7 +122,7 @@ def main() -> int:
         print("=== Probe 2: chat.completions ===")
         try:
             response = client.chat.completions.create(
-                model=args.model,
+                model=model_name,
                 messages=[{"role": "user", "content": args.prompt}],
                 temperature=0,
                 max_tokens=32,

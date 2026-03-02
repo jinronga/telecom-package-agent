@@ -37,7 +37,7 @@ async def classify_complaint(message: str) -> dict:
 """
     llm_kwargs = settings.get_openai_client_kwargs()
     llm = ChatOpenAI(
-        model="gpt-4o-mini",
+        model=settings.get_llm_model(),
         temperature=0.0,
         **llm_kwargs,
     )

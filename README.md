@@ -184,8 +184,11 @@ Create `.env` in project root (or `backend/.env`).
 # Backend
 SQLALCHEMY_DATABASE_URI=mysql+pymysql://<user>:<password>@localhost:3306/telecom_package_agent?charset=utf8mb4
 REDIS_URL=redis://localhost:6379/0
-OPENAI_API_KEY=sk-xxxx
-OPENAI_BASE_URL=https://your-openai-compatible-host/v1
+LLM_PROVIDER=openai
+LLM_MODEL=gpt-4o-mini
+LLM_API_KEY=sk-xxxx
+# Optional (override provider default endpoint)
+# LLM_BASE_URL=https://your-openai-compatible-host/v1
 
 # Optional backend metadata
 APP_NAME=telecom-package-agent
@@ -196,8 +199,14 @@ VITE_API_BASE_URL=http://localhost:8005
 ```
 
 Notes:
-- `OPENAI_BASE_URL` supports OpenAI-compatible endpoints.
-- If `OPENAI_BASE_URL` is empty, official OpenAI URL is used by client logic.
+- Supported OpenAI-compatible providers (`LLM_PROVIDER`):
+  - `openai`, `deepseek`, `kimi`, `zhipu`, `bailian`, `volcengine`, `openrouter`, `groq`, `together`, `fireworks`
+- API key resolution order:
+  - `LLM_API_KEY` -> provider-specific key -> `OPENAI_API_KEY`
+- Base URL resolution order:
+  - `LLM_BASE_URL` -> `OPENAI_BASE_URL` -> provider default URL
+- Backward compatibility:
+  - Existing `OPENAI_API_KEY` / `OPENAI_BASE_URL` are still supported.
 
 ## Quick Start
 
@@ -262,7 +271,7 @@ yarn preview
 From project root:
 ```bash
 python3 scripts/test_llm_connectivity.py
-python3 scripts/test_llm_connectivity.py --model gpt-4o-mini
+python3 scripts/test_llm_connectivity.py --model deepseek-chat
 ```
 
 ## API Groups
@@ -301,7 +310,7 @@ A full scenario matrix and sample cases are documented here:
 - Backend says `Address already in use`:
   - run `./backend/start stop`, then retry
 - Chat endpoint fails:
-  - verify `OPENAI_API_KEY` and `OPENAI_BASE_URL`
+  - verify `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY` (or provider key), and `LLM_BASE_URL`
   - run `python3 scripts/test_llm_connectivity.py`
 - Frontend cannot reach backend:
   - check `VITE_API_BASE_URL` (should match backend, default `8005`)

@@ -184,8 +184,11 @@ telecom-package-agent/
 # 后端
 SQLALCHEMY_DATABASE_URI=mysql+pymysql://<user>:<password>@localhost:3306/telecom_package_agent?charset=utf8mb4
 REDIS_URL=redis://localhost:6379/0
-OPENAI_API_KEY=sk-xxxx
-OPENAI_BASE_URL=https://your-openai-compatible-host/v1
+LLM_PROVIDER=openai
+LLM_MODEL=gpt-4o-mini
+LLM_API_KEY=sk-xxxx
+# 可选（覆盖厂商默认地址）
+# LLM_BASE_URL=https://your-openai-compatible-host/v1
 
 # 可选后端元信息
 APP_NAME=telecom-package-agent
@@ -196,8 +199,14 @@ VITE_API_BASE_URL=http://localhost:8005
 ```
 
 说明：
-- `OPENAI_BASE_URL` 支持兼容 OpenAI 协议的服务地址。
-- 如果 `OPENAI_BASE_URL` 为空，客户端逻辑会使用官方 OpenAI 地址。
+- `LLM_PROVIDER` 支持的 OpenAI 兼容厂商：
+  - `openai`、`deepseek`、`kimi`、`zhipu`、`bailian`、`volcengine`、`openrouter`、`groq`、`together`、`fireworks`
+- API Key 解析优先级：
+  - `LLM_API_KEY` -> 厂商专属 Key -> `OPENAI_API_KEY`
+- Base URL 解析优先级：
+  - `LLM_BASE_URL` -> `OPENAI_BASE_URL` -> 厂商默认地址
+- 兼容性说明：
+  - 旧变量 `OPENAI_API_KEY` / `OPENAI_BASE_URL` 仍可继续使用。
 
 ## 快速开始
 
@@ -262,7 +271,7 @@ yarn preview
 在项目根目录执行：
 ```bash
 python3 scripts/test_llm_connectivity.py
-python3 scripts/test_llm_connectivity.py --model gpt-4o-mini
+python3 scripts/test_llm_connectivity.py --model deepseek-chat
 ```
 
 ## API 分组
@@ -301,7 +310,7 @@ python3 scripts/test_llm_connectivity.py --model gpt-4o-mini
 - 后端提示 `Address already in use`：
   - 执行 `./backend/start stop` 后重试
 - 聊天接口调用失败：
-  - 检查 `OPENAI_API_KEY` 和 `OPENAI_BASE_URL`
+  - 检查 `LLM_PROVIDER`、`LLM_MODEL`、`LLM_API_KEY`（或厂商专属 Key）和 `LLM_BASE_URL`
   - 执行 `python3 scripts/test_llm_connectivity.py`
 - 前端无法连接后端：
   - 检查 `VITE_API_BASE_URL`（默认应为 `8005`）

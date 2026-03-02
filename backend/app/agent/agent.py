@@ -114,7 +114,7 @@ class TelecomAgent:
         """初始化通用对话 LLM。"""
         llm_kwargs = settings.get_openai_client_kwargs()
         return ChatOpenAI(
-            model="gpt-4o-mini",
+            model=settings.get_llm_model(),
             temperature=0.7,
             **llm_kwargs,
         )
@@ -192,7 +192,7 @@ class TelecomAgent:
 """
         llm_kwargs = settings.get_openai_client_kwargs()
         llm = ChatOpenAI(
-            model="gpt-4o-mini",
+            model=settings.get_llm_model(),
             temperature=0.0,
             **llm_kwargs,
         )
@@ -709,7 +709,7 @@ class TelecomAgent:
 
         llm_kwargs = settings.get_openai_client_kwargs()
         llm = ChatOpenAI(
-            model="gpt-4o-mini",
+            model=settings.get_llm_model(),
             temperature=0.0,
             **llm_kwargs,
         )

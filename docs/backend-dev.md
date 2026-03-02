@@ -9,7 +9,7 @@
 - **Python**：3.9+
 - **MySQL**：5.7+ 或 8.0+
 - **Redis**：5.0+（可选，用于会话记忆）
-- **OpenAI API Key**：Chat 功能需要（可选）
+- **OpenAI 兼容 LLM API Key**：Chat 功能需要（可选）
 
 ---
 
@@ -24,11 +24,17 @@ SQLALCHEMY_DATABASE_URI=mysql+pymysql://用户名:密码@localhost:3306/telecom_
 # Redis（可选，用于 Agent 会话记忆）
 REDIS_URL=redis://localhost:6379/0
 
-# OpenAI API Key（Chat 功能需要）
-OPENAI_API_KEY=sk-your-key-here
+# LLM 厂商（OpenAI 兼容）
+LLM_PROVIDER=openai
 
-# OpenAI 兼容服务地址（可选；不填则默认官方 OpenAI）
-OPENAI_BASE_URL=https://your-openai-compatible-host/v1
+# LLM 模型名
+LLM_MODEL=gpt-4o-mini
+
+# 通用 API Key（推荐）
+LLM_API_KEY=sk-your-key-here
+
+# 可选：覆盖厂商默认 base URL
+# LLM_BASE_URL=https://your-openai-compatible-host/v1
 ```
 
 示例：
@@ -36,11 +42,28 @@ OPENAI_BASE_URL=https://your-openai-compatible-host/v1
 ```env
 SQLALCHEMY_DATABASE_URI=mysql+pymysql://your_user:your_password@localhost:3306/telecom_package_agent?charset=utf8mb4
 REDIS_URL=redis://localhost:6379/0
-OPENAI_API_KEY=sk-your-key-here
-OPENAI_BASE_URL=https://your-openai-compatible-host/v1
+LLM_PROVIDER=deepseek
+LLM_MODEL=deepseek-chat
+LLM_API_KEY=your-deepseek-key
 ```
 
 > 将 `your_user` 和 `your_password` 替换为你的 MySQL 用户名和密码。
+>
+> `LLM_PROVIDER` 支持：`openai`、`deepseek`、`kimi`、`zhipu`、`bailian`、`volcengine`、`openrouter`、`groq`、`together`、`fireworks`。
+>
+> API Key 解析优先级：`LLM_API_KEY` -> 厂商专属 Key -> `OPENAI_API_KEY`。
+> 厂商专属 Key 变量名：
+> - `DEEPSEEK_API_KEY`
+> - `MOONSHOT_API_KEY`
+> - `ZHIPU_API_KEY`
+> - `DASHSCOPE_API_KEY`
+> - `ARK_API_KEY`
+> - `OPENROUTER_API_KEY`
+> - `GROQ_API_KEY`
+> - `TOGETHER_API_KEY`
+> - `FIREWORKS_API_KEY`
+>
+> Base URL 解析优先级：`LLM_BASE_URL` -> `OPENAI_BASE_URL` -> 厂商默认地址。旧变量 `OPENAI_API_KEY` / `OPENAI_BASE_URL` 保持兼容。
 
 ---
 
