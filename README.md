@@ -1,16 +1,16 @@
 # Telecom Package Agent
 
+[Chinese Version](README_zh.md)
+
 An end-to-end telecom support application with:
 - A FastAPI backend
 - A React + Vite frontend
 - An LLM-powered agent for package, usage, benefits, complaints, and renewal workflows
 
-This README is English-first. A Chinese quick guide is included at the end.
-
 ## Table of Contents
 - Overview
 - Core Features
-- Diagrams / 图表
+- Diagrams
 - Open-Source README
 - Tech Stack
 - Project Structure
@@ -22,7 +22,6 @@ This README is English-first. A Chinese quick guide is included at the end.
 - Agent Scenarios
 - Development Docs
 - Troubleshooting
-- 中文快速说明
 
 ## Overview
 This project helps telecom operators and developers test AI-assisted customer service flows, including:
@@ -47,70 +46,70 @@ This project helps telecom operators and developers test AI-assisted customer se
 - Dashboard:
   - current package, usage summary, benefit summary, usage trend
 
-## Diagrams / 图表
+## Diagrams
 
-### Functional Business Flow (Mermaid) / 功能业务流程图（Mermaid）
+### Functional Business Flow (Mermaid)
 
 ```mermaid
 flowchart TD
-    OP[Operator / 管理员] --> U1[Phone Number Management / 手机号管理]
-    OP --> P1[Package Management / 套餐管理]
-    U1 --> DBU[(User Table / 用户表)]
-    P1 --> DBP[(Package Table / 套餐表)]
+    OP[Operator] --> U1[Phone Number Management]
+    OP --> P1[Package Management]
+    U1 --> DBU[(User Table)]
+    P1 --> DBP[(Package Table)]
 
-    OP --> BIND[Bind Package to Phone / 绑定手机号与套餐]
-    BIND --> REL[(UserPackage Relation / 用户套餐关系表)]
-    REL --> VALID{Validity Window / 有效期判断<br/>start_date <= now < end_date}
+    OP --> BIND[Bind Package to Phone]
+    BIND --> REL[(UserPackage Relation)]
+    REL --> VALID{Validity Window<br/>start_date <= now < end_date}
 
-    CUST[End User / 用户] --> CHAT[Web Chat / 聊天入口]
-    CHAT --> INTENT{Intent Router / 意图路由}
+    CUST[End User] --> CHAT[Web Chat]
+    CHAT --> INTENT{Intent Router}
 
-    INTENT --> I1[Package Query / Recommend<br/>套餐查询与推荐]
-    INTENT --> I2[Usage Query / Warning / Top-up<br/>用量查询与预警/加油包]
-    INTENT --> I3[Benefits Query / Claim<br/>权益查询与领取]
-    INTENT --> I4[Package Change<br/>套餐变更]
-    INTENT --> I5[Complaint / Human Escalation<br/>投诉与转人工]
-    INTENT --> I6[Renewal Reminder<br/>续费提醒]
+    INTENT --> I1[Package Query / Recommend]
+    INTENT --> I2[Usage Query / Warning / Top-up]
+    INTENT --> I3[Benefits Query / Claim]
+    INTENT --> I4[Package Change]
+    INTENT --> I5[Complaint / Human Escalation]
+    INTENT --> I6[Renewal Reminder]
 
     I1 --> DBP
     I1 --> REL
     I2 --> DBU
     I3 --> DBU
     I4 --> REL
-    I5 --> DBC[(Complaint Table / 投诉工单表)]
+    I5 --> DBC[(Complaint Table)]
     I6 --> REL
 
-    CHAT --> RESP[Structured Response + Suggestions / 结构化回复与建议]
+    CHAT --> RESP[Structured Response + Suggestions]
 ```
 
-### System Architecture Flow (Mermaid) / 系统架构流程图（Mermaid）
+### System Architecture Flow (Mermaid)
 
 ```mermaid
 flowchart LR
-    subgraph Client / 客户端
-        BROWSER[Browser / 浏览器]
-        FE[React + Vite Frontend / 前端应用]
+    subgraph Client
+        BROWSER[Browser]
+        FE[React + Vite Frontend]
     end
 
-    subgraph API / 接口层
+    subgraph API
         FASTAPI[FastAPI App]
         ROUTER[API Routers<br/>users/packages/benefits/usage/chat]
     end
 
-    subgraph Agent / 智能体层
-        CHATAPI[Chat Endpoint / 聊天接口]
+    subgraph Agent
+        CHATAPI[Chat Endpoint]
         AGENT[TelecomAgent]
-        ROUTE[Global Intent Routing / 全局意图路由]
-        HANDLERS[Domain Handlers / 领域处理器<br/>package/usage/benefit/change/complaint/reminder]
-        TOOLS[LangChain Tools / 工具集]
+        ROUTE[Global Intent Routing]
+        HANDLERS[Domain Handlers<br/>package/usage/benefit/change/complaint/reminder]
+        TOOLS[LangChain Tools]
     end
 
-    subgraph Data / 数据层
+    subgraph Data
         MYSQL[(MySQL)]
         REDIS[(Redis)]
     end
 
-    subgraph LLM / 模型层
+    subgraph LLM
         OPENAI[OpenAI-Compatible LLM]
     end
 
@@ -309,43 +308,3 @@ A full scenario matrix and sample cases are documented here:
   - ensure backend is running
 - Python typing errors on startup:
   - use Python 3.10+ in backend virtual environment
-
----
-
-## 中文快速说明
-
-### 项目简介
-这是一个“运营商套餐 AI 助手”项目，包含后端 FastAPI、前端 React，以及多场景 Agent 能力（套餐、用量、权益、投诉、续费提醒等）。
-
-### 快速启动
-1. 配置环境变量（根目录 `.env` 或 `backend/.env`）：
-   - `SQLALCHEMY_DATABASE_URI`
-   - `REDIS_URL`
-   - `OPENAI_API_KEY`
-   - `OPENAI_BASE_URL`
-   - `VITE_API_BASE_URL=http://localhost:8005`
-2. 安装后端依赖：
-   - `cd backend`
-   - `python3 -m venv .venv`
-   - `source .venv/bin/activate`
-   - `pip install -r requirements.txt`
-3. 初始化数据库（在项目根目录）：
-   - `mysql -u root -p < scripts/init_db.sql`
-   - `PYTHONPATH=backend backend/.venv/bin/python -m alembic upgrade head`
-4. 启动后端：
-   - `cd backend`
-   - `./start start`
-5. 启动前端：
-   - `cd frontend`
-   - `yarn install`
-   - `yarn dev`
-
-### 常用地址
-- 后端健康检查：`http://localhost:8005/health`
-- 后端文档：`http://localhost:8005/docs`
-- 前端页面：`http://localhost:5173`
-
-### 相关文档
-- 后端开发文档：[docs/backend-dev.md](docs/backend-dev.md)
-- 前端开发文档：[docs/frontend-dev.md](docs/frontend-dev.md)
-- Agent 场景清单：[docs/agent-scenarios.md](docs/agent-scenarios.md)

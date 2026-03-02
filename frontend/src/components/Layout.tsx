@@ -10,7 +10,7 @@ const USER_PAGE_SIZE = 20;
 const items = [
   { key: "/chat", label: <Link to="/chat">对话</Link> },
   { key: "/dashboard", label: <Link to="/dashboard">仪表盘</Link> },
-  { key: "/users", label: <Link to="/users">手机号管理</Link> },
+  { key: "/users", label: <Link to="/uers">手机号管理</Link> },
   { key: "/packages", label: <Link to="/packages">套餐列表</Link> },
   { key: "/benefits", label: <Link to="/benefits">权益中心</Link> },
 ];
