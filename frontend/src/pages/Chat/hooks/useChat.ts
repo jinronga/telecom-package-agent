@@ -101,7 +101,7 @@ export const useChat = (): {
         const message =
           error?.response?.data?.detail ??
           (statusCode === 500
-            ? "聊天服务暂不可用，请检查后端 OPENAI_API_KEY / OPENAI_BASE_URL 配置。"
+            ? "聊天服务暂不可用，请检查后端 LLM_PROVIDER / LLM_MODEL / LLM_API_KEY / LLM_BASE_URL 配置。"
             : undefined) ??
           error?.message ??
           "发送消息失败，请稍后重试。";

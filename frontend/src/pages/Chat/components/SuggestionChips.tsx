@@ -15,7 +15,7 @@ const SuggestionChips: React.FC<Props> = ({ suggestions, onClick }) => {
           key={`${text}-${idx}`}
           type="button"
           onClick={() => onClick(text)}
-          className="rounded-full bg-blue-50 px-3 py-1 text-xs text-blue-700 ring-1 ring-inset ring-blue-200 transition hover:bg-blue-100 hover:text-blue-800"
+          className="rounded-full border border-[#bfd0e6] bg-[#f2f7ff] px-3 py-1 text-xs font-medium text-[#255486] transition hover:border-[#90aed0] hover:bg-[#e8f1ff]"
         >
           {text}
         </button>
@@ -25,4 +25,3 @@ const SuggestionChips: React.FC<Props> = ({ suggestions, onClick }) => {
 };
 
 export default SuggestionChips;
-

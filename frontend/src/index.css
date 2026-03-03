@@ -1,26 +1,174 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@500&family=Public+Sans:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --app-bg: #eef3f7;
-  --app-bg-accent: #d8e8f5;
-  --text-primary: #0f172a;
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-soft: #f7f9fc;
+  --surface-strong: #edf2f8;
+  --line: #d8e1ee;
+  --line-strong: #c4d0e3;
+  --text-strong: #12233b;
+  --text-normal: #30465f;
+  --text-muted: #6d7f97;
+  --brand: #124a88;
+  --brand-soft: #e7eff9;
+  --accent: #0f8f79;
+  --danger: #b34a4a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
 }
 
 body {
-  font-family: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  margin: 0;
+  font-family: "Public Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text-normal);
   background:
-    radial-gradient(circle at 15% 15%, var(--app-bg-accent) 0, transparent 32%),
-    radial-gradient(circle at 82% 2%, #d8f4f3 0, transparent 28%),
-    var(--app-bg);
-  color: var(--text-primary);
+    radial-gradient(circle at 12% 6%, #d9e8ff 0, transparent 28%),
+    radial-gradient(circle at 84% 4%, #d7f5ee 0, transparent 24%),
+    var(--bg);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(to right, rgba(18, 35, 59, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 35, 59, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+::selection {
+  background: #d8e7fb;
+  color: #0b2e56;
 }
 
 h1,
 h2,
-h3 {
-  font-family: "Noto Serif SC", "STSong", serif;
+h3,
+h4 {
+  font-family: "IBM Plex Sans Condensed", "PingFang SC", sans-serif;
+  color: var(--text-strong);
+}
+
+code,
+pre {
+  font-family: "JetBrains Mono", "SFMono-Regular", monospace;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4cfdd;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ops-page-title {
+  letter-spacing: 0.01em;
+  font-weight: 700;
+}
+
+.ops-panel {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 90%, #f7fbff 10%);
+  border-radius: 20px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 10px 30px rgba(16, 44, 78, 0.06);
+}
+
+.ops-panel-muted {
+  background: var(--surface-soft);
+  border-color: var(--line);
+}
+
+.ops-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 10px 12px;
+  color: var(--text-normal);
+  transition: all 180ms ease;
+}
+
+.ops-nav-link:hover {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, #eef4fb 12%);
+  color: var(--text-strong);
+}
+
+.ops-nav-link[data-active="true"] {
+  border-color: #a9c0df;
+  background: linear-gradient(90deg, #f4f8ff 0%, #edf5ff 100%);
+  color: #153a63;
+}
+
+.ops-nav-marker {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #86a4c9;
+}
+
+.ops-nav-link[data-active="true"] .ops-nav-marker {
+  background: #0f4d8f;
+}
+
+.ant-select-dropdown {
+  border-radius: 14px !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 18px 36px rgba(18, 35, 59, 0.12) !important;
+}
+
+.ant-select-selector {
+  border-radius: 12px !important;
+  border-color: var(--line-strong) !important;
+}
+
+.ant-select:not(.ant-select-disabled):hover .ant-select-selector {
+  border-color: #8eaed4 !important;
+}
+
+.ant-select-focused .ant-select-selector,
+.ant-select-selector:focus,
+.ant-select-selector:active {
+  border-color: #7fa3cf !important;
+  box-shadow: 0 0 0 2px rgba(18, 74, 136, 0.12) !important;
+}
+
+@media (max-width: 1024px) {
+  body::before {
+    opacity: 0.35;
+    background-size: 20px 20px;
+  }
 }

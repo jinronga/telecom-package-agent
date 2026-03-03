@@ -16,12 +16,12 @@ const PackageCard: React.FC<Props> = ({
   onToggleCompare,
 }) => {
   return (
-    <div className="flex flex-col rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <div className="flex flex-col rounded-2xl border border-[#ccd9ea] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="mb-1 flex items-center justify-between">
-        <h3 className="text-base font-semibold text-gray-900">
+        <h3 className="text-base font-semibold text-[#17395f]">
           {pkg.name}
         </h3>
-        <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-600">
+        <span className="rounded-full bg-[#edf4ff] px-2 py-0.5 text-xs font-medium text-[#1f4f82]">
           {pkg.targetGroup === "student"
             ? "学生专享"
             : pkg.targetGroup === "business"
@@ -31,16 +31,16 @@ const PackageCard: React.FC<Props> = ({
             : "通用套餐"}
         </span>
       </div>
-      <p className="mb-2 line-clamp-2 text-xs text-gray-500">
+      <p className="mb-2 line-clamp-2 text-xs text-[#607a99]">
         {pkg.description}
       </p>
       <div className="mb-2 flex items-baseline gap-2">
-        <span className="text-xl font-bold text-blue-600">
+        <span className="text-xl font-bold text-[#124a88]">
           ¥{pkg.price.toFixed(0)}
         </span>
-        <span className="text-xs text-gray-400">/月</span>
+        <span className="text-xs text-[#7991ab]">/月</span>
       </div>
-      <div className="mb-3 flex flex-wrap gap-3 text-xs text-gray-600">
+      <div className="mb-3 flex flex-wrap gap-3 text-xs text-[#4f6988]">
         <span>流量 {pkg.dataGb}GB</span>
         <span>语音 {pkg.voiceMinutes} 分钟</span>
         <span>短信 {pkg.smsCount} 条</span>
@@ -50,7 +50,7 @@ const PackageCard: React.FC<Props> = ({
         {pkg.tags.slice(0, 4).map((tag) => (
           <span
             key={tag}
-            className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] text-gray-600"
+            className="rounded-full border border-[#d6e1ef] bg-[#f8fbff] px-2 py-0.5 text-[11px] text-[#5f7898]"
           >
             {tag}
           </span>
@@ -60,8 +60,8 @@ const PackageCard: React.FC<Props> = ({
         <span
           className={`rounded-full px-2 py-0.5 text-[11px] ${
             pkg.isActive
-              ? "bg-emerald-50 text-emerald-700"
-              : "bg-gray-100 text-gray-500"
+              ? "bg-[#e9f8f4] text-[#1f6b60]"
+              : "bg-[#eef2f8] text-[#7388a3]"
           }`}
         >
           {pkg.isActive ? "在售" : "已下架"}
@@ -69,7 +69,7 @@ const PackageCard: React.FC<Props> = ({
         <button
           type="button"
           onClick={onViewDetail}
-          className="rounded-full border border-blue-500 px-3 py-1 text-xs font-medium text-blue-600 transition hover:bg-blue-50"
+          className="rounded-full border border-[#8aa9cd] px-3 py-1 text-xs font-medium text-[#1d4f82] transition hover:bg-[#eef5ff]"
         >
           查看详情
         </button>
@@ -78,8 +78,8 @@ const PackageCard: React.FC<Props> = ({
           onClick={onToggleCompare}
           className={`rounded-full px-3 py-1 text-xs font-medium transition ${
             selectedForCompare
-              ? "bg-emerald-500 text-white hover:bg-emerald-600"
-              : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+              ? "bg-[#14866f] text-white hover:bg-[#0f6f5b]"
+              : "bg-[#edf2f9] text-[#4d6786] hover:bg-[#e4ebf5]"
           }`}
         >
           {selectedForCompare ? "已加入对比" : "加入对比"}

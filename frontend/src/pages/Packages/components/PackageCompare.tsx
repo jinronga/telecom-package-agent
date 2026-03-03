@@ -10,20 +10,20 @@ const PackageCompare: React.FC<Props> = ({ packages }) => {
   if (!packages.length) return null;
 
   return (
-    <div className="mt-4 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-gray-100">
-      <div className="mb-2 flex items-center justify-between text-xs text-gray-600">
+    <div className="ops-panel mt-4 p-3">
+      <div className="mb-2 flex items-center justify-between text-xs text-[#5f7898]">
         <span>套餐对比（最多 3 个）</span>
       </div>
       <div className="grid gap-3 md:grid-cols-3">
         {packages.map((p) => (
           <div
             key={p.packageId}
-            className="rounded-xl border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700"
+            className="rounded-xl border border-[#d3dfed] bg-[#f8fbff] p-3 text-xs text-[#4f6988]"
           >
-            <div className="mb-1 text-sm font-semibold text-gray-900">
+            <div className="mb-1 text-sm font-semibold text-[#17395f]">
               {p.name}
             </div>
-            <div className="mb-1 text-gray-500">
+            <div className="mb-1 text-[#607a99]">
               月费 ¥{p.price.toFixed(0)}
             </div>
             <div className="mb-1 flex flex-wrap gap-2">
@@ -32,7 +32,7 @@ const PackageCompare: React.FC<Props> = ({ packages }) => {
               <span>短信 {p.smsCount} 条</span>
               <span>有效期 {p.validityDays} 天</span>
             </div>
-            <div className="mt-1 text-[11px] text-gray-500">
+            <div className="mt-1 text-[11px] text-[#607a99]">
               {p.description}
             </div>
           </div>

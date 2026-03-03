@@ -138,120 +138,120 @@ const DashboardPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-cyan-800 p-5 text-white shadow-xl">
-        <div className="text-[11px] uppercase tracking-[0.2em] text-cyan-200/90">
+      <div className="ops-panel p-5">
+        <div className="text-[11px] uppercase tracking-[0.2em] text-[#5f7e9f]">
           User Snapshot
         </div>
-        <h1 className="mt-1 text-2xl font-black">业务联调仪表盘</h1>
-        <p className="mt-2 text-sm text-cyan-100/90">
+        <h1 className="mt-1 text-2xl font-black text-[#153253]">业务联调仪表盘</h1>
+        <p className="mt-2 text-sm text-[#5f7898]">
           当前用户：{userDisplay}
           {state.user?.name ? ` · ${state.user.name}` : ""}
         </p>
-        <p className="mt-1 text-xs text-cyan-100/80">
+        <p className="mt-1 text-xs text-[#7189a6]">
           页面数据来自 `/users`、`/usage`、`/benefits` 等接口。
         </p>
       </div>
 
       {state.error && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700">
+        <div className="rounded-xl border border-[#e8d0b0] bg-[#fff8ef] px-3 py-2 text-xs text-[#9b6a2b]">
           {state.error}
         </div>
       )}
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-          <div className="text-xs text-slate-500">当前套餐</div>
-          <div className="mt-1 text-base font-semibold text-slate-900">
+        <div className="ops-panel p-4">
+          <div className="text-xs text-[#6a829e]">当前套餐</div>
+          <div className="mt-1 text-base font-semibold text-[#183a60]">
             {currentPackage?.package_name ?? "暂无套餐"}
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-1 text-xs text-[#6f89a8]">
             {currentPackage
               ? `${formatCurrency(currentPackage.monthly_fee)} / 月 · ${currentPackage.data_quota_gb} GB`
               : "请先绑定套餐"}
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-          <div className="text-xs text-slate-500">当前流量使用</div>
-          <div className="mt-1 text-base font-semibold text-slate-900">
+        <div className="ops-panel p-4">
+          <div className="text-xs text-[#6a829e]">当前流量使用</div>
+          <div className="mt-1 text-base font-semibold text-[#183a60]">
             {(usedMb / 1024).toFixed(2)} GB
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-1 text-xs text-[#6f89a8]">
             剩余 {(remainingMb / 1024).toFixed(2)} GB
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-          <div className="text-xs text-slate-500">待领取权益</div>
-          <div className="mt-1 text-base font-semibold text-slate-900">
+        <div className="ops-panel p-4">
+          <div className="text-xs text-[#6a829e]">待领取权益</div>
+          <div className="mt-1 text-base font-semibold text-[#183a60]">
             {state.pendingBenefits.length}
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-1 text-xs text-[#6f89a8]">
             已领取 {state.claimedBenefits.length} 项
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-          <div className="text-xs text-slate-500">最近记录条数</div>
-          <div className="mt-1 text-base font-semibold text-slate-900">
+        <div className="ops-panel p-4">
+          <div className="text-xs text-[#6a829e]">最近记录条数</div>
+          <div className="mt-1 text-base font-semibold text-[#183a60]">
             {state.usageHistory.length}
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-1 text-xs text-[#6f89a8]">
             {state.loading ? "数据加载中…" : "来自 /usage/history"}
           </div>
         </div>
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.2fr_1fr]">
-        <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+        <div className="ops-panel p-4">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-900">流量使用进度</h2>
-            <span className="text-xs text-slate-500">
+            <h2 className="text-sm font-semibold text-[#183a60]">流量使用进度</h2>
+            <span className="text-xs text-[#7089a8]">
               {quotaMb > 0 ? `${usagePercent.toFixed(1)}%` : "暂无套餐额度"}
             </span>
           </div>
-          <div className="h-3 overflow-hidden rounded-full bg-slate-100">
+          <div className="h-3 overflow-hidden rounded-full bg-[#e8eef8]">
             <div
               className={`h-full rounded-full ${
                 usagePercent > 85
-                  ? "bg-red-500"
+                  ? "bg-[#b64949]"
                   : usagePercent > 60
-                  ? "bg-amber-500"
-                  : "bg-emerald-500"
+                  ? "bg-[#d19545]"
+                  : "bg-[#219675]"
               }`}
               style={{ width: `${usagePercent}%` }}
             />
           </div>
-          <div className="mt-2 text-xs text-slate-500">
+          <div className="mt-2 text-xs text-[#6f89a8]">
             已用 {usedMb.toFixed(0)} MB / 总额 {quotaMb.toFixed(0)} MB
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-          <h2 className="mb-3 text-sm font-semibold text-slate-900">快捷入口</h2>
+        <div className="ops-panel p-4">
+          <h2 className="mb-3 text-sm font-semibold text-[#183a60]">快捷入口</h2>
           <div className="grid grid-cols-2 gap-2 text-xs">
             <Link
               to="/chat"
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700 transition hover:border-slate-300 hover:bg-slate-100"
+              className="rounded-xl border border-[#d1ddec] bg-[#f7fbff] px-3 py-2 text-[#466280] transition hover:border-[#abc2dc] hover:bg-[#eef5ff]"
             >
               去智能咨询
             </Link>
             <Link
               to="/packages"
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700 transition hover:border-slate-300 hover:bg-slate-100"
+              className="rounded-xl border border-[#d1ddec] bg-[#f7fbff] px-3 py-2 text-[#466280] transition hover:border-[#abc2dc] hover:bg-[#eef5ff]"
             >
               去看套餐
             </Link>
             <Link
               to="/benefits"
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700 transition hover:border-slate-300 hover:bg-slate-100"
+              className="rounded-xl border border-[#d1ddec] bg-[#f7fbff] px-3 py-2 text-[#466280] transition hover:border-[#abc2dc] hover:bg-[#eef5ff]"
             >
               去领权益
             </Link>
             <button
               type="button"
               onClick={() => window.location.assign("/chat")}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-left text-slate-700 transition hover:border-slate-300 hover:bg-slate-100"
+              className="rounded-xl border border-[#d1ddec] bg-[#f7fbff] px-3 py-2 text-left text-[#466280] transition hover:border-[#abc2dc] hover:bg-[#eef5ff]"
             >
               人工客服
             </button>
@@ -259,15 +259,15 @@ const DashboardPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+      <div className="ops-panel p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-900">近 7 条用量趋势</h2>
-          <span className="text-xs text-slate-500">
+          <h2 className="text-sm font-semibold text-[#183a60]">近 7 条用量趋势</h2>
+          <span className="text-xs text-[#6f89a8]">
             接口：/api/v1/usage/history/{userId}
           </span>
         </div>
         {historyData.length === 0 ? (
-          <div className="rounded-xl bg-slate-50 px-3 py-5 text-center text-xs text-slate-500">
+          <div className="rounded-xl border border-[#d4e0ee] bg-[#f7fbff] px-3 py-5 text-center text-xs text-[#6f89a8]">
             暂无历史用量数据
           </div>
         ) : (
@@ -283,16 +283,16 @@ const DashboardPage: React.FC = () => {
                   key={item.id}
                   className="flex flex-col items-center justify-end gap-2"
                 >
-                  <div className="text-[10px] text-slate-400">
+                  <div className="text-[10px] text-[#7d92ab]">
                     {Math.round(item.used_mb)}MB
                   </div>
-                  <div className="flex h-32 w-full max-w-10 items-end rounded-lg bg-slate-100 p-1">
+                  <div className="flex h-32 w-full max-w-10 items-end rounded-lg bg-[#e9eff9] p-1">
                     <div
-                      className="w-full rounded-md bg-gradient-to-t from-cyan-500 to-sky-300"
+                      className="w-full rounded-md bg-gradient-to-t from-[#125fa1] to-[#59a8df]"
                       style={{ height }}
                     />
                   </div>
-                  <div className="text-[10px] text-slate-400">{item.dateLabel}</div>
+                  <div className="text-[10px] text-[#7d92ab]">{item.dateLabel}</div>
                 </div>
               );
             })}

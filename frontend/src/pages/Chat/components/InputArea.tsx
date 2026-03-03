@@ -36,7 +36,7 @@ const InputArea: React.FC<Props> = ({ loading, onSend }) => {
     <div className="mt-3 flex flex-col gap-1">
       <div className="flex items-end gap-2">
         <textarea
-          className="min-h-[44px] max-h-32 flex-1 resize-none rounded-2xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          className="min-h-[48px] max-h-32 flex-1 resize-none rounded-2xl border border-[#c4d4e7] bg-white px-3 py-2 text-sm text-[#203b59] shadow-sm outline-none transition focus:border-[#7fa5cf] focus:ring-2 focus:ring-[#7fa5cf]/20"
           placeholder="请输入你的问题，Enter 发送，Shift+Enter 换行…"
           value={value}
           onChange={(e) => setValue(e.target.value)}
@@ -45,10 +45,10 @@ const InputArea: React.FC<Props> = ({ loading, onSend }) => {
         <button
           type="button"
           onClick={toggleVoice}
-          className={`flex h-10 w-10 items-center justify-center rounded-full border text-xs transition ${
+          className={`flex h-10 w-10 items-center justify-center rounded-full border text-xs font-semibold transition ${
             recording
-              ? "border-red-500 bg-red-50 text-red-600"
-              : "border-gray-300 bg-white text-gray-600 hover:border-blue-400 hover:text-blue-500"
+              ? "border-[#c05a5a] bg-[#fff2f1] text-[#9f4343]"
+              : "border-[#c5d5e8] bg-white text-[#4f6988] hover:border-[#9cb7d5] hover:text-[#1e4f84]"
           }`}
         >
           语音
@@ -57,21 +57,21 @@ const InputArea: React.FC<Props> = ({ loading, onSend }) => {
           type="button"
           onClick={() => void handleSend()}
           disabled={loading || !isTyping}
-          className={`h-10 rounded-full px-5 text-sm font-medium text-white shadow-sm transition ${
+          className={`h-10 rounded-full px-5 text-sm font-semibold text-white shadow-sm transition ${
             loading || !isTyping
-              ? "cursor-not-allowed bg-blue-300"
-              : "bg-blue-600 hover:bg-blue-700"
+              ? "cursor-not-allowed bg-[#8faaca]"
+              : "bg-[#124a88] hover:bg-[#0f3f73]"
           }`}
         >
           {loading ? "发送中…" : "发送"}
         </button>
       </div>
-      <div className="flex justify-between text-[11px] text-gray-400">
+      <div className="flex justify-between text-[11px] text-[#7890aa]">
         <span>
           {isTyping ? "正在输入…" : "按 Enter 发送，Shift+Enter 换行"}
         </span>
         {recording && (
-          <span className="text-red-500">语音录制中…（示例）</span>
+          <span className="text-[#a04545]">语音录制中…（示例）</span>
         )}
       </div>
     </div>
@@ -79,4 +79,3 @@ const InputArea: React.FC<Props> = ({ loading, onSend }) => {
 };
 
 export default InputArea;
-

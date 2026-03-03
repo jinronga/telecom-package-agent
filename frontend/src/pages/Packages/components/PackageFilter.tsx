@@ -20,9 +20,9 @@ const PackageFilter: React.FC<Props> = ({
   onMaxPriceChange,
 }) => {
   return (
-    <div className="mb-4 flex flex-wrap items-end gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-gray-100">
+    <div className="ops-panel mb-4 flex flex-wrap items-end gap-3 px-4 py-3">
       <div className="flex min-w-[200px] flex-1 flex-col gap-1">
-        <label className="text-xs font-medium text-gray-600">
+        <label className="text-xs font-medium text-[#5f7898]">
           关键词
         </label>
         <input
@@ -30,11 +30,11 @@ const PackageFilter: React.FC<Props> = ({
           value={keyword}
           onChange={(e) => onKeywordChange(e.target.value)}
           placeholder="输入套餐名称、标签，如“通用”“学生”“大流量”等…"
-          className="h-9 rounded-full border border-gray-300 px-3 text-xs text-gray-900 shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          className="h-9 rounded-full border border-[#c6d6e8] px-3 text-xs text-[#1f3c5c] shadow-sm outline-none focus:border-[#8baed3] focus:ring-2 focus:ring-[#8baed3]/20"
         />
       </div>
       <div className="flex w-36 flex-col gap-1">
-        <label className="text-xs font-medium text-gray-600">
+        <label className="text-xs font-medium text-[#5f7898]">
           适用人群
         </label>
         <select
@@ -42,7 +42,7 @@ const PackageFilter: React.FC<Props> = ({
           onChange={(e) =>
             onTargetGroupChange(e.target.value as Package["targetGroup"] | "all")
           }
-          className="h-9 rounded-full border border-gray-300 bg-white px-3 text-xs text-gray-900 shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          className="h-9 rounded-full border border-[#c6d6e8] bg-white px-3 text-xs text-[#1f3c5c] shadow-sm outline-none focus:border-[#8baed3] focus:ring-2 focus:ring-[#8baed3]/20"
         >
           <option value="all">全部</option>
           <option value="student">学生</option>
@@ -52,7 +52,7 @@ const PackageFilter: React.FC<Props> = ({
         </select>
       </div>
       <div className="flex w-40 flex-col gap-1">
-        <label className="text-xs font-medium text-gray-600">
+        <label className="text-xs font-medium text-[#5f7898]">
           最高月费（元）
         </label>
         <input
@@ -64,10 +64,10 @@ const PackageFilter: React.FC<Props> = ({
             onMaxPriceChange(v === "" ? undefined : Number(v));
           }}
           placeholder="不限"
-          className="h-9 rounded-full border border-gray-300 px-3 text-xs text-gray-900 shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          className="h-9 rounded-full border border-[#c6d6e8] px-3 text-xs text-[#1f3c5c] shadow-sm outline-none focus:border-[#8baed3] focus:ring-2 focus:ring-[#8baed3]/20"
         />
       </div>
-      <div className="ml-auto flex flex-col items-end gap-1 text-[11px] text-gray-400">
+      <div className="ml-auto flex flex-col items-end gap-1 text-[11px] text-[#7890aa]">
         <span>提示：你也可以让聊天页的智能助手根据使用情况帮你推荐套餐。</span>
       </div>
     </div>
@@ -75,4 +75,3 @@ const PackageFilter: React.FC<Props> = ({
 };
 
 export default PackageFilter;
-

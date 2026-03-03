@@ -15,7 +15,7 @@ const MessageList: React.FC<Props> = ({ messages }) => {
   }, [messages]);
 
   return (
-    <div className="flex-1 overflow-y-auto rounded-2xl border border-gray-200 bg-gradient-to-b from-gray-50 to-white px-4 py-3">
+    <div className="flex-1 overflow-y-auto rounded-2xl border border-[#ccdaec] bg-gradient-to-b from-[#f8fbff] via-white to-[#f9fbfe] px-4 py-4 shadow-inner">
       {messages.map((m) => (
         <MessageItem key={m.id} message={m} />
       ))}
@@ -25,4 +25,3 @@ const MessageList: React.FC<Props> = ({ messages }) => {
 };
 
 export default MessageList;
-

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Alert, Button, Input, Modal } from "antd";
 
 interface Props {
   visible: boolean;
@@ -31,38 +30,58 @@ const HumanTransfer: React.FC<Props> = ({ visible, onTransfer }) => {
   if (!visible) return null;
 
   return (
-    <>
-      <Alert
-        className="mt-3"
-        type="info"
-        message="如果你觉得机器人无法解决当前问题，可以申请转接人工客服。"
-        action={
-          <Button size="small" onClick={handleClick}>
-            转人工
-          </Button>
-        }
-      />
-      <Modal
-        title="转接人工客服"
-        open={open}
-        onOk={handleOk}
-        onCancel={() => setOpen(false)}
-        confirmLoading={loading}
-        okText="提交转接"
-        cancelText="取消"
-      >
-        <p className="mb-2 text-sm text-gray-600">
-          请简单说明你希望人工客服协助解决的问题，便于我们为你分配合适的专席：
-        </p>
-        <Input.TextArea
-          autoSize={{ minRows: 3, maxRows: 6 }}
-          value={reason}
-          onChange={(e) => setReason(e.target.value)}
-        />
-      </Modal>
-    </>
+    <div className="mt-3 rounded-2xl border border-[#cad9eb] bg-[#f7fbff] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-[#1a3f68]">人工服务升级通道</p>
+          <p className="mt-1 text-xs text-[#5f7898]">
+            当前会话已触发人工协助建议。若需要，请提交问题摘要进行转接。
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={handleClick}
+          className="rounded-full border border-[#9fb9d8] bg-white px-3 py-1.5 text-xs font-semibold text-[#1b4c80] transition hover:border-[#7ca1ca] hover:bg-[#f1f7ff]"
+        >
+          发起转人工
+        </button>
+      </div>
+
+      {open ? (
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#0e2138]/45 p-4">
+          <div className="w-full max-w-xl rounded-3xl border border-[#c8d7ea] bg-white p-5 shadow-[0_24px_60px_rgba(10,31,57,0.24)]">
+            <h3 className="text-lg font-semibold text-[#16365b]">转接人工客服</h3>
+            <p className="mt-2 text-sm text-[#5f7898]">
+              请描述你希望人工客服协助处理的问题，系统会根据内容分配专席。
+            </p>
+            <textarea
+              rows={5}
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+              className="mt-3 w-full resize-none rounded-2xl border border-[#c7d7eb] bg-[#fbfdff] px-3 py-2 text-sm text-[#1a3e65] outline-none transition focus:border-[#7ca1ca] focus:ring-2 focus:ring-[#7ca1ca]/15"
+            />
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="rounded-full border border-[#c4d3e5] px-4 py-1.5 text-xs font-semibold text-[#4f6988] transition hover:bg-[#f5f9fe]"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleOk()}
+                disabled={loading || !reason.trim()}
+                className="rounded-full bg-[#124a88] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0f3f73] disabled:cursor-not-allowed disabled:bg-[#8da8c8]"
+              >
+                {loading ? "提交中..." : "提交转接"}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
   );
 };
 
 export default HumanTransfer;
-

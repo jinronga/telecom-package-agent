@@ -99,45 +99,45 @@ const BenefitsPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-3xl bg-gradient-to-r from-emerald-700 to-cyan-700 p-5 text-white shadow-xl">
-        <div className="text-[11px] uppercase tracking-[0.2em] text-emerald-100/90">
+      <div className="ops-panel p-5">
+        <div className="text-[11px] uppercase tracking-[0.2em] text-[#5f7e9f]">
           Benefit Center
         </div>
-        <h1 className="mt-1 text-2xl font-black">权益中心</h1>
-        <p className="mt-2 text-sm text-emerald-100/90">
+        <h1 className="mt-1 text-2xl font-black text-[#153253]">权益中心</h1>
+        <p className="mt-2 text-sm text-[#5f7898]">
           当前用户：{userDisplay}，可在这里领取待发放权益并查看已领取记录。
         </p>
       </div>
 
       {state.error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600">
+        <div className="rounded-xl border border-[#e3c4c4] bg-[#fff4f4] px-3 py-2 text-xs text-[#964646]">
           {state.error}
         </div>
       )}
       {state.success && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-700">
+        <div className="rounded-xl border border-[#b9ddd7] bg-[#eefaf7] px-3 py-2 text-xs text-[#1f6b60]">
           {state.success}
         </div>
       )}
 
       <div className="grid gap-4 xl:grid-cols-2">
-        <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+        <section className="ops-panel p-4">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-900">待领取权益</h2>
+            <h2 className="text-sm font-semibold text-[#183a60]">待领取权益</h2>
             <button
               type="button"
               onClick={() => void fetchBenefits()}
-              className="rounded-full border border-slate-200 px-3 py-1 text-[11px] text-slate-500 hover:bg-slate-50"
+              className="rounded-full border border-[#cad7e8] px-3 py-1 text-[11px] text-[#5c7797] hover:bg-[#f6f9ff]"
             >
               刷新
             </button>
           </div>
           {state.loading ? (
-            <div className="rounded-xl bg-slate-50 px-3 py-6 text-center text-xs text-slate-500">
+            <div className="rounded-xl border border-[#d5e0ee] bg-[#f7fbff] px-3 py-6 text-center text-xs text-[#6f89a8]">
               正在加载待领权益…
             </div>
           ) : state.pending.length === 0 ? (
-            <div className="rounded-xl bg-slate-50 px-3 py-6 text-center text-xs text-slate-500">
+            <div className="rounded-xl border border-[#d5e0ee] bg-[#f7fbff] px-3 py-6 text-center text-xs text-[#6f89a8]">
               暂无待领取权益
             </div>
           ) : (
@@ -145,17 +145,17 @@ const BenefitsPage: React.FC = () => {
               {state.pending.map((benefit) => (
                 <div
                   key={benefit.id}
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3"
+                  className="rounded-xl border border-[#d4dfec] bg-[#f9fcff] px-3 py-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="text-sm font-medium text-slate-900">
+                      <div className="text-sm font-medium text-[#183a60]">
                         {benefit.name}
                       </div>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-[#607a99]">
                         {benefit.description || "暂无权益描述"}
                       </p>
-                      <p className="mt-1 text-[11px] text-slate-400">
+                      <p className="mt-1 text-[11px] text-[#7890aa]">
                         剩余库存：{benefit.inventory}
                       </p>
                     </div>
@@ -165,8 +165,8 @@ const BenefitsPage: React.FC = () => {
                       disabled={state.claimingId === benefit.id}
                       className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                         state.claimingId === benefit.id
-                          ? "cursor-not-allowed bg-slate-300 text-white"
-                          : "bg-emerald-600 text-white hover:bg-emerald-700"
+                          ? "cursor-not-allowed bg-[#9db9b3] text-white"
+                          : "bg-[#14866f] text-white hover:bg-[#0f6f5b]"
                       }`}
                     >
                       {state.claimingId === benefit.id ? "领取中…" : "立即领取"}
@@ -178,17 +178,17 @@ const BenefitsPage: React.FC = () => {
           )}
         </section>
 
-        <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
+        <section className="ops-panel p-4">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-900">已领取权益</h2>
-            <span className="text-xs text-slate-500">{state.claimed.length} 项</span>
+            <h2 className="text-sm font-semibold text-[#183a60]">已领取权益</h2>
+            <span className="text-xs text-[#6f89a8]">{state.claimed.length} 项</span>
           </div>
           {state.loading ? (
-            <div className="rounded-xl bg-slate-50 px-3 py-6 text-center text-xs text-slate-500">
+            <div className="rounded-xl border border-[#d5e0ee] bg-[#f7fbff] px-3 py-6 text-center text-xs text-[#6f89a8]">
               正在加载已领权益…
             </div>
           ) : state.claimed.length === 0 ? (
-            <div className="rounded-xl bg-slate-50 px-3 py-6 text-center text-xs text-slate-500">
+            <div className="rounded-xl border border-[#d5e0ee] bg-[#f7fbff] px-3 py-6 text-center text-xs text-[#6f89a8]">
               暂无已领取权益
             </div>
           ) : (
@@ -196,18 +196,18 @@ const BenefitsPage: React.FC = () => {
               {state.claimed.map((benefit) => (
                 <div
                   key={`claimed-${benefit.id}`}
-                  className="rounded-xl border border-emerald-100 bg-emerald-50/60 px-3 py-3"
+                  className="rounded-xl border border-[#bfe0d8] bg-[#effaf7] px-3 py-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="text-sm font-medium text-slate-900">
+                      <div className="text-sm font-medium text-[#183a60]">
                         {benefit.name}
                       </div>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-[#607a99]">
                         {benefit.description || "暂无权益描述"}
                       </p>
                     </div>
-                    <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] text-white">
+                    <span className="rounded-full bg-[#14866f] px-2 py-0.5 text-[11px] text-white">
                       已领取
                     </span>
                   </div>

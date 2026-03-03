@@ -116,11 +116,11 @@ const UserPackageBinding: React.FC<UserPackageBindingProps> = ({
   };
 
   return (
-    <div className="mb-4 rounded-2xl border border-cyan-200 bg-gradient-to-r from-cyan-50 via-white to-sky-50 p-4 shadow-sm">
+    <div className="ops-panel mb-4 p-4">
       <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">手机号套餐绑定</h2>
-          <p className="text-xs text-slate-500">
+          <h2 className="text-base font-semibold text-[#17395f]">手机号套餐绑定</h2>
+          <p className="text-xs text-[#607a99]">
             当前号码：{userPhone ?? "未识别"}（用户ID: {userId}）
           </p>
         </div>
@@ -130,7 +130,7 @@ const UserPackageBinding: React.FC<UserPackageBindingProps> = ({
             setSuccess(undefined);
             void fetchCurrentPackage(userId);
           }}
-          className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs text-slate-700 hover:bg-slate-50"
+          className="rounded-full border border-[#cad8e9] bg-white px-3 py-1 text-xs text-[#4f6988] hover:bg-[#f6f9ff]"
         >
           刷新当前状态
         </button>
@@ -140,7 +140,7 @@ const UserPackageBinding: React.FC<UserPackageBindingProps> = ({
         <select
           value={selectedPackageId}
           onChange={(e) => setSelectedPackageId(e.target.value)}
-          className="h-10 rounded-xl border border-cyan-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
+          className="h-10 rounded-xl border border-[#c6d6e8] bg-white px-3 text-sm text-[#1f3c5c] outline-none focus:border-[#8baed3] focus:ring-2 focus:ring-[#8baed3]/20"
         >
           {activePackages.length === 0 ? (
             <option value="">暂无可选套餐</option>
@@ -156,33 +156,33 @@ const UserPackageBinding: React.FC<UserPackageBindingProps> = ({
           type="button"
           disabled={submitting || loadingCurrent || activePackages.length === 0}
           onClick={() => void handleAssign()}
-          className="h-10 rounded-xl bg-slate-900 px-4 text-xs font-medium text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-10 rounded-xl bg-[#124a88] px-4 text-xs font-medium text-white transition hover:bg-[#0f3f73] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? "切换中..." : "绑定/切换套餐"}
         </button>
       </div>
 
       {error && (
-        <div className="mt-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600">
+        <div className="mt-2 rounded-xl border border-[#e3c4c4] bg-[#fff4f4] px-3 py-2 text-xs text-[#964646]">
           {error}
         </div>
       )}
       {success && (
-        <div className="mt-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-700">
+        <div className="mt-2 rounded-xl border border-[#b9ddd7] bg-[#eefaf7] px-3 py-2 text-xs text-[#1f6b60]">
           {success}
         </div>
       )}
 
-      <div className="mt-3 rounded-xl border border-slate-200 bg-white/80 p-3 text-xs text-slate-600">
+      <div className="mt-3 rounded-xl border border-[#d2deec] bg-[#f8fbff] p-3 text-xs text-[#4f6988]">
         {loadingCurrent ? (
           <p>正在加载当前套餐信息...</p>
         ) : currentPackage ? (
           <div className="grid gap-1 md:grid-cols-2">
             <p>
-              当前套餐：<span className="font-medium text-slate-900">{currentPackage.package_name}</span>
+              当前套餐：<span className="font-medium text-[#17395f]">{currentPackage.package_name}</span>
             </p>
             <p>
-              月费：<span className="font-medium text-slate-900">¥{currentPackage.monthly_fee}</span>
+              月费：<span className="font-medium text-[#17395f]">¥{currentPackage.monthly_fee}</span>
             </p>
             <p>生效时间：{formatDateTime(currentPackage.start_date)}</p>
             <p>到期时间：{formatDateTime(currentPackage.end_date)}</p>

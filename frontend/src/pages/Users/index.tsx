@@ -176,17 +176,17 @@ const PhoneManagementPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-cyan-800 p-5 text-white shadow-xl">
-        <div className="text-[11px] uppercase tracking-[0.2em] text-cyan-200/90">
+      <div className="ops-panel p-5">
+        <div className="text-[11px] uppercase tracking-[0.2em] text-[#5f7e9f]">
           Number Center
         </div>
-        <h1 className="mt-1 text-2xl font-black">手机号管理</h1>
-        <p className="mt-1 text-xs text-cyan-100/80">
+        <h1 className="mt-1 text-2xl font-black text-[#153253]">手机号管理</h1>
+        <p className="mt-1 text-xs text-[#6f89a8]">
           维护用户手机号资料，支持分页查询、新增、编辑和删除。
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="ops-panel p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <input
@@ -201,7 +201,7 @@ const PhoneManagementPage: React.FC = () => {
                 }
               }}
               placeholder="按手机号/用户名搜索"
-              className="h-9 w-72 rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
+              className="h-9 w-72 rounded-xl border border-[#c6d6e8] px-3 text-sm outline-none transition focus:border-[#8baed3] focus:ring-2 focus:ring-[#8baed3]/20"
             />
             <button
               type="button"
@@ -210,14 +210,14 @@ const PhoneManagementPage: React.FC = () => {
                 setKeyword(next);
                 void fetchUsers(1, next);
               }}
-              className="h-9 rounded-xl bg-slate-900 px-4 text-xs font-medium text-white hover:bg-slate-700"
+              className="h-9 rounded-xl bg-[#124a88] px-4 text-xs font-medium text-white hover:bg-[#0f3f73]"
             >
               查询
             </button>
             <button
               type="button"
               onClick={() => void fetchUsers(page, keyword)}
-              className="h-9 rounded-xl border border-slate-300 px-4 text-xs text-slate-700 hover:bg-slate-50"
+              className="h-9 rounded-xl border border-[#c9d7e9] px-4 text-xs text-[#4f6988] hover:bg-[#f6f9ff]"
             >
               刷新
             </button>
@@ -225,21 +225,21 @@ const PhoneManagementPage: React.FC = () => {
           <button
             type="button"
             onClick={openCreate}
-            className="h-9 rounded-xl bg-emerald-600 px-4 text-xs font-medium text-white hover:bg-emerald-700"
+            className="h-9 rounded-xl bg-[#14866f] px-4 text-xs font-medium text-white hover:bg-[#0f6f5b]"
           >
             新增手机号
           </button>
         </div>
 
         {error && (
-          <div className="mb-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600">
+          <div className="mb-3 rounded-xl border border-[#e3c4c4] bg-[#fff4f4] px-3 py-2 text-xs text-[#964646]">
             {error}
           </div>
         )}
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
+        <div className="overflow-x-auto rounded-xl border border-[#d0dceb]">
           <table className="min-w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-600">
+            <thead className="bg-[#f6f9ff] text-[#5e7898]">
               <tr>
                 <th className="px-3 py-2 font-medium">ID</th>
                 <th className="px-3 py-2 font-medium">手机号</th>
@@ -253,37 +253,37 @@ const PhoneManagementPage: React.FC = () => {
             <tbody>
               {loading && users.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-3 py-8 text-center text-slate-500">
+                  <td colSpan={7} className="px-3 py-8 text-center text-[#6f89a8]">
                     加载中...
                   </td>
                 </tr>
               ) : users.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-3 py-8 text-center text-slate-500">
+                  <td colSpan={7} className="px-3 py-8 text-center text-[#6f89a8]">
                     暂无手机号数据
                   </td>
                 </tr>
               ) : (
                 users.map((item) => (
-                  <tr key={item.id} className="border-t border-slate-100">
-                    <td className="px-3 py-2 text-slate-600">{item.id}</td>
-                    <td className="px-3 py-2 font-medium text-slate-900">
+                  <tr key={item.id} className="border-t border-[#e2e9f3]">
+                    <td className="px-3 py-2 text-[#5f7898]">{item.id}</td>
+                    <td className="px-3 py-2 font-medium text-[#183a60]">
                       {item.phone_number}
                     </td>
-                    <td className="px-3 py-2 text-slate-700">{item.name || "-"}</td>
-                    <td className="px-3 py-2 text-slate-700">{item.email || "-"}</td>
+                    <td className="px-3 py-2 text-[#4f6988]">{item.name || "-"}</td>
+                    <td className="px-3 py-2 text-[#4f6988]">{item.email || "-"}</td>
                     <td className="px-3 py-2">
                       <span
                         className={`rounded-full px-2 py-0.5 ${
                           item.status === "active"
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-slate-100 text-slate-500"
+                            ? "bg-[#e9f8f4] text-[#1f6b60]"
+                            : "bg-[#eef2f8] text-[#7388a3]"
                         }`}
                       >
                         {item.status === "active" ? "正常" : "停用"}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-slate-700">
+                    <td className="px-3 py-2 text-[#4f6988]">
                       {formatTime(item.registered_at)}
                     </td>
                     <td className="px-3 py-2">
@@ -291,7 +291,7 @@ const PhoneManagementPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openEdit(item)}
-                          className="rounded-full border border-cyan-300 px-2 py-0.5 text-[11px] text-cyan-700 hover:bg-cyan-50"
+                          className="rounded-full border border-[#9cb6d6] px-2 py-0.5 text-[11px] text-[#1d4f82] hover:bg-[#eef5ff]"
                         >
                           编辑
                         </button>
@@ -299,7 +299,7 @@ const PhoneManagementPage: React.FC = () => {
                           type="button"
                           onClick={() => void removeUser(item.id)}
                           disabled={deletingId === item.id}
-                          className="rounded-full border border-red-300 px-2 py-0.5 text-[11px] text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                          className="rounded-full border border-[#d8adad] px-2 py-0.5 text-[11px] text-[#944545] hover:bg-[#fff4f4] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {deletingId === item.id ? "删除中" : "删除"}
                         </button>
@@ -312,7 +312,7 @@ const PhoneManagementPage: React.FC = () => {
           </table>
         </div>
 
-        <div className="mt-3 flex items-center justify-between text-xs text-slate-600">
+        <div className="mt-3 flex items-center justify-between text-xs text-[#5f7898]">
           <span>
             共 {total} 条，每页 {PAGE_SIZE} 条，当前第 {page}/{totalPages} 页
           </span>
@@ -321,7 +321,7 @@ const PhoneManagementPage: React.FC = () => {
               type="button"
               onClick={() => void fetchUsers(page - 1, keyword)}
               disabled={page <= 1 || loading}
-              className="rounded-full border border-slate-300 px-3 py-1 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full border border-[#c9d7e9] px-3 py-1 hover:bg-[#f6f9ff] disabled:cursor-not-allowed disabled:opacity-50"
             >
               上一页
             </button>
@@ -329,7 +329,7 @@ const PhoneManagementPage: React.FC = () => {
               type="button"
               onClick={() => void fetchUsers(page + 1, keyword)}
               disabled={page >= totalPages || loading}
-              className="rounded-full border border-slate-300 px-3 py-1 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full border border-[#c9d7e9] px-3 py-1 hover:bg-[#f6f9ff] disabled:cursor-not-allowed disabled:opacity-50"
             >
               下一页
             </button>
@@ -338,9 +338,9 @@ const PhoneManagementPage: React.FC = () => {
       </div>
 
       {modalMode ? (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-xl">
-            <h3 className="mb-3 text-base font-semibold text-slate-900">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#0e2138]/45 p-4">
+          <div className="w-full max-w-lg rounded-2xl border border-[#c8d6e9] bg-white p-5 shadow-[0_24px_60px_rgba(10,31,57,0.24)]">
+            <h3 className="mb-3 text-base font-semibold text-[#153253]">
               {modalMode === "create" ? "新增手机号" : "编辑手机号"}
             </h3>
 
@@ -350,7 +350,7 @@ const PhoneManagementPage: React.FC = () => {
                 <input
                   value={form.phone_number}
                   onChange={(e) => setForm((prev) => ({ ...prev, phone_number: e.target.value }))}
-                  className="h-9 rounded-lg border border-slate-300 px-3 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
+                  className="h-9 rounded-lg border border-[#c6d6e8] px-3 outline-none focus:border-[#8baed3] focus:ring-2 focus:ring-[#8baed3]/20"
                 />
               </label>
               <label className="flex flex-col gap-1">
@@ -358,7 +358,7 @@ const PhoneManagementPage: React.FC = () => {
                 <input
                   value={form.name}
                   onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
-                  className="h-9 rounded-lg border border-slate-300 px-3 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
+                  className="h-9 rounded-lg border border-[#c6d6e8] px-3 outline-none focus:border-[#8baed3] focus:ring-2 focus:ring-[#8baed3]/20"
                 />
               </label>
               <label className="flex flex-col gap-1">
@@ -366,7 +366,7 @@ const PhoneManagementPage: React.FC = () => {
                 <input
                   value={form.email}
                   onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
-                  className="h-9 rounded-lg border border-slate-300 px-3 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
+                  className="h-9 rounded-lg border border-[#c6d6e8] px-3 outline-none focus:border-[#8baed3] focus:ring-2 focus:ring-[#8baed3]/20"
                 />
               </label>
               <label className="flex flex-col gap-1">
@@ -379,7 +379,7 @@ const PhoneManagementPage: React.FC = () => {
                       status: e.target.value === "inactive" ? "inactive" : "active",
                     }))
                   }
-                  className="h-9 rounded-lg border border-slate-300 px-3 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
+                  className="h-9 rounded-lg border border-[#c6d6e8] px-3 outline-none focus:border-[#8baed3] focus:ring-2 focus:ring-[#8baed3]/20"
                 >
                   <option value="active">正常</option>
                   <option value="inactive">停用</option>
@@ -391,7 +391,7 @@ const PhoneManagementPage: React.FC = () => {
               <button
                 type="button"
                 onClick={closeModal}
-                className="rounded-full border border-slate-300 px-4 py-1.5 text-xs text-slate-700 hover:bg-slate-50"
+                className="rounded-full border border-[#c9d7e9] px-4 py-1.5 text-xs text-[#4f6988] hover:bg-[#f6f9ff]"
               >
                 取消
               </button>
@@ -399,7 +399,7 @@ const PhoneManagementPage: React.FC = () => {
                 type="button"
                 onClick={() => void submitForm()}
                 disabled={submitting}
-                className="rounded-full bg-slate-900 px-4 py-1.5 text-xs font-medium text-white hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-full bg-[#124a88] px-4 py-1.5 text-xs font-medium text-white hover:bg-[#0f3f73] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? "保存中..." : "保存"}
               </button>
